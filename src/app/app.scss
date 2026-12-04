@@ -1,0 +1,20 @@
+main {
+  display: block;
+  padding-top: var(--header-h);
+  background: var(--paper);
+}
+
+.skip {
+  position: fixed;
+  z-index: 200;
+  left: 12px;
+  top: -60px;
+  padding: 10px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: top 0.2s;
+
+  &:focus {
+    top: 12px;
+  }
+}

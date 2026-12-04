@@ -1,0 +1,83 @@
+<header class="hd" [class.is-open]="open()" [class.is-scrolled]="scrolled()">
+  <div class="hd__bar">
+    <button
+      class="hd__burger"
+      type="button"
+      [attr.aria-expanded]="open()"
+      aria-controls="menu-movil"
+      [attr.aria-label]="open() ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggle()"
+    >
+      <span class="hd__burger-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <a class="hd__brand" href="#inicio" (click)="close()" aria-label="Lienzo Studio, ir al inicio">
+      <svg class="hd__logo" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="17" fill="currentColor" />
+        <rect x="11" y="10" width="14" height="12" fill="none" stroke="#1f1f1f" stroke-width="1.4" />
+        <path d="M13 26.5 18 22l5 4.5M18 22v5" fill="none" stroke="#1f1f1f" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M14 19.5 21 12.5" stroke="#1f1f1f" stroke-width="1.4" stroke-linecap="round" />
+      </svg>
+      <span class="hd__name">
+        <span class="hd__name-main">Lienzo</span>
+        <span class="hd__name-sub">Studio</span>
+      </span>
+    </a>
+
+    <nav class="hd__nav" aria-label="Secciones">
+      @for (item of content.nav; track item.id; let i = $index) {
+        <a
+          class="hd__link"
+          [class.is-active]="active() === item.id"
+          [class.has-divider]="i > 1"
+          [href]="'#' + item.id"
+          [attr.aria-current]="active() === item.id ? 'true' : null"
+        >
+          <span class="hd__tab" aria-hidden="true"></span>
+          <span class="hd__label">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <a class="hd__cta" href="#contacto" (click)="close()">
+      <span class="hd__cta-in">Contactar</span>
+    </a>
+  </div>
+
+  <nav id="menu-movil" class="hd__menu" aria-label="Menú" [attr.inert]="open() ? null : ''">
+    <div class="hd__menu-in">
+      <span class="hd__mring" aria-hidden="true"></span>
+
+      <ol class="hd__mlist">
+        @for (item of content.nav; track item.id; let i = $index) {
+          <li [style.--i]="i">
+            <a [href]="'#' + item.id" [class.is-active]="active() === item.id" (click)="close()">
+              <span class="hd__mnum mono" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+              <app-icon [name]="item.icon" />
+              <span class="hd__mlabel">{{ item.label }}</span>
+              <app-icon class="hd__marrow" name="arrow" />
+            </a>
+          </li>
+        }
+        <li [style.--i]="content.nav.length">
+          <a href="#contacto" [class.is-active]="active() === 'contacto'" (click)="close()">
+            <span class="hd__mnum mono" aria-hidden="true">{{ (content.nav.length + 1).toString().padStart(2, '0') }}</span>
+            <app-icon name="mail" />
+            <span class="hd__mlabel">Contacto</span>
+            <app-icon class="hd__marrow" name="arrow" />
+          </a>
+        </li>
+      </ol>
+
+      <div class="hd__mfoot" [style.--i]="content.nav.length + 1">
+        <a class="hd__mphone" [href]="content.contact.phoneHref">
+          <app-icon name="phone" />
+          {{ content.contact.phone }}
+        </a>
+        <a class="hd__mmail" [href]="'mailto:' + content.contact.email">{{ content.contact.email }}</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="hd-scrim" [class.is-open]="open()" (click)="close()" aria-hidden="true"></div>

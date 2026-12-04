@@ -1,0 +1,76 @@
+<ng-template #compA>
+  <!-- cota vertical con líneas de extensión -->
+  <svg:path d="M40 70v460" />
+  <svg:path d="M26 70h96M26 530h96" class="s" />
+  <svg:path d="M40 70l-3.5 11h7zM40 530l-3.5-11h7z" class="f" />
+  <svg:path d="M33 300h14" />
+  <!-- círculo de referencia -->
+  <svg:circle cx="150" cy="130" r="14" />
+  <svg:circle cx="150" cy="130" r="2" class="f" />
+  <svg:path d="M108 130h84M150 88v84" class="s" />
+  <!-- arcos concéntricos -->
+  <svg:path d="M240 220a150 150 0 0 0 0 300" />
+  <svg:path d="M240 250a120 120 0 0 0 0 240" class="d" />
+  <svg:path d="M240 280a90 90 0 0 0 0 180" class="s" />
+  <svg:path d="M226 370h28M240 356v28" />
+  <!-- línea de eje (trazo y punto) -->
+  <svg:path d="M0 470h240" class="dd" />
+  <!-- ángulo -->
+  <svg:path d="M70 470 150 396" class="s" />
+  <svg:path d="M112 470a42 42 0 0 0-11-29" />
+  <!-- rectángulo rayado -->
+  <svg:rect x="80" y="556" width="124" height="46" />
+  <svg:g [attr.clip-path]="'url(#' + clipId + ')'">
+    @for (i of hatch; track i) {
+      <svg:path [attr.d]="'M' + (60 + i * 9) + ' 602l46-46'" class="s" />
+    }
+  </svg:g>
+</ng-template>
+
+<ng-template #compB>
+  <!-- cota horizontal -->
+  <svg:path d="M30 60h180" />
+  <svg:path d="M30 46v62M210 46v62" class="s" />
+  <svg:path d="M30 60l11-3.5v7zM210 60l-11-3.5v7z" class="f" />
+  <!-- pieza en sección -->
+  <svg:rect x="30" y="92" width="180" height="128" />
+  <svg:circle cx="120" cy="156" r="40" />
+  <svg:circle cx="120" cy="156" r="25" class="d" />
+  <svg:path d="M68 156h104M120 104v104" class="dd" />
+  <!-- línea de referencia -->
+  <svg:path d="M148 128 206 262h34" class="s" />
+  <svg:circle cx="148" cy="128" r="2.4" class="f" />
+  <!-- arcos parciales -->
+  <svg:path d="M70 336a44 44 0 0 0-44 44" />
+  <svg:path d="M70 348a32 32 0 0 0-32 32" />
+  <svg:path d="M70 360a20 20 0 0 0-20 20" />
+  <svg:path d="M70 380h40M70 340v80" class="s" />
+  <!-- eje vertical discontinuo -->
+  <svg:path d="M190 300v300" class="d" />
+  <svg:circle cx="190" cy="470" r="10" />
+  <svg:path d="M174 470h32" class="s" />
+  <!-- escala graduada -->
+  <svg:path d="M20 572h160" />
+  @for (t of ticks; track t) {
+    <svg:path [attr.d]="'M' + (20 + t * 10) + ' 572v' + (t % 5 === 0 ? -12 : -6)" />
+  }
+</ng-template>
+
+<svg class="bp bp--left" viewBox="0 0 240 620" [class.is-mirror]="mirrored()">
+  <defs>
+    <clipPath [attr.id]="clipId">
+      <svg:rect x="80" y="556" width="124" height="46" />
+    </clipPath>
+  </defs>
+  @if (variant() !== 'c') {
+    <svg:g>
+      <ng-container [ngTemplateOutlet]="mirrored() ? compB : compA" />
+    </svg:g>
+  }
+</svg>
+
+<svg class="bp bp--right" viewBox="0 0 240 620" [class.is-mirror]="!mirrored()">
+  <svg:g>
+    <ng-container [ngTemplateOutlet]="mirrored() ? compA : compB" />
+  </svg:g>
+</svg>

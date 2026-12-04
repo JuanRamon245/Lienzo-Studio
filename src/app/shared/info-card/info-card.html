@@ -1,0 +1,18 @@
+<article class="ic">
+  <span class="ic__num mono" aria-hidden="true">{{ label() }}</span>
+  <span class="ic__bracket" aria-hidden="true"></span>
+  <span class="ic__ring" aria-hidden="true"></span>
+
+  <div class="ic__body">
+    <header class="ic__head">
+      <span class="ic__dot"><app-icon [name]="icon()" /></span>
+      <h3 [class.is-upper]="titleUpper()">{{ title() }}</h3>
+    </header>
+    <div class="ic__text">
+      <ng-content />
+    </div>
+  </div>
+
+  <span class="ic__arrow" aria-hidden="true"></span>
+  <span class="ic__arrow ic__arrow--b" aria-hidden="true"></span>
+</article>

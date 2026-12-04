@@ -1,0 +1,9 @@
+@if (href(); as link) {
+  <a class="btn-frame" [href]="link">
+    <span>{{ label() }} <i class="tri" aria-hidden="true"></i></span>
+  </a>
+} @else {
+  <button class="btn-frame" type="button" [attr.aria-controls]="controls()" (click)="pressed.emit()">
+    <span>{{ label() }} <i class="tri" aria-hidden="true"></i></span>
+  </button>
+}

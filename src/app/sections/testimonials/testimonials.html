@@ -1,0 +1,28 @@
+<section id="opiniones" data-nav="opiniones" class="section" aria-labelledby="opiniones-title">
+  <app-blueprint-decor variant="a" />
+
+  <div class="wrap">
+    <app-section-title appReveal text="Las opiniones de nuestros clientes" headingId="opiniones-title" />
+
+    <ul id="lista-opiniones" class="grid">
+      @for (t of visible(); track t.company; let i = $index) {
+        <li appReveal [revealDelay]="(i % 2) * 90">
+          <app-info-card [index]="i + 1" [title]="t.company" [icon]="t.icon" [titleUpper]="true">
+            <blockquote>
+              <p>“{{ t.quote }}”</p>
+            </blockquote>
+            <footer class="who">
+              <span class="who__name">{{ t.author }}</span>
+              <span class="who__role">{{ t.role }}</span>
+              <span class="who__src mono">{{ t.source }}</span>
+            </footer>
+          </app-info-card>
+        </li>
+      }
+    </ul>
+
+    @if (hasMore()) {
+      <app-load-more controls="lista-opiniones" (pressed)="loadMore()" />
+    }
+  </div>
+</section>

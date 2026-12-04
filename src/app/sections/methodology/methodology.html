@@ -1,0 +1,28 @@
+<section id="metodologia" data-nav="metodologia" class="section" aria-labelledby="metodologia-title">
+  <app-blueprint-decor variant="a" />
+
+  <div class="wrap">
+    <app-section-title appReveal text="Cómo trabajamos" headingId="metodologia-title" />
+
+    <p class="lead" appReveal>
+      Cuatro pasos, plazos claros y un único interlocutor de principio a fin. Siempre sabes en qué punto está tu
+      web.
+    </p>
+
+    <ol class="steps">
+      @for (s of steps; track s.title; let i = $index) {
+        <li appReveal [revealDelay]="(i % 2) * 90">
+          <app-info-card [index]="i + 1" [title]="s.title" [icon]="s.icon" [titleUpper]="true">
+            <p>{{ s.text }}</p>
+            <span class="time"><i aria-hidden="true"></i>{{ s.time }}</span>
+          </app-info-card>
+        </li>
+      }
+    </ol>
+
+    <div class="cta" appReveal>
+      <p>¿Empezamos por el paso 1?</p>
+      <a class="btn-cut-wrap" href="#contacto"><span class="btn-cut">Reserva tu llamada</span></a>
+    </div>
+  </div>
+</section>

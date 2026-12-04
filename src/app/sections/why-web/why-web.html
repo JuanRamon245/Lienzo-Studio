@@ -1,0 +1,20 @@
+<section id="por-que" data-nav="inicio" class="section" aria-labelledby="por-que-title">
+  <app-blueprint-decor variant="a" />
+
+  <div class="wrap">
+    <app-section-title appReveal text="¿De qué te sirve una página web?" headingId="por-que-title" />
+
+    <p class="lead" appReveal>
+      Antes de comprar, reservar o llamar, casi todos tus clientes buscan primero en internet. Esto es lo que una
+      buena web hace por tu negocio cada día:
+    </p>
+
+    <div class="grid">
+      @for (b of benefits; track b.title; let i = $index) {
+        <app-info-card appReveal [revealDelay]="(i % 2) * 90" [index]="i + 1" [title]="b.title" [icon]="b.icon">
+          <p>{{ b.text }}</p>
+        </app-info-card>
+      }
+    </div>
+  </div>
+</section>

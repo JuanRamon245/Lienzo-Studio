@@ -1,0 +1,73 @@
+<div class="ov" [class.is-closing]="closing()" (click)="close()" aria-hidden="true"></div>
+
+<div
+  #panel
+  class="md"
+  [class.is-closing]="closing()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="md-title"
+  tabindex="-1"
+>
+  <button class="md__close" type="button" aria-label="Cerrar" (click)="close()">
+    <span aria-hidden="true"></span>
+  </button>
+
+  <header class="md__head">
+    <span class="md__ring md__ring--a" aria-hidden="true"></span>
+    <span class="md__ring md__ring--b" aria-hidden="true"></span>
+    <h2 id="md-title">{{ work().name }}<span class="md__ring md__ring--c" aria-hidden="true"></span></h2>
+    <span class="md__hatch" aria-hidden="true"></span>
+  </header>
+
+  <div class="md__stage" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+    <span class="md__corner md__corner--tl" aria-hidden="true"></span>
+    <span class="md__corner md__corner--tr" aria-hidden="true"></span>
+    <span class="md__corner md__corner--bl" aria-hidden="true"></span>
+    <span class="md__corner md__corner--br" aria-hidden="true"></span>
+
+    <div class="md__viewport" aria-live="polite">
+      <div class="md__track" [style.transform]="'translateX(' + index() * -100 + '%)'">
+        @for (s of work().slides; track $index; let i = $index) {
+          <figure class="md__slide" [class.is-mobile]="s.device === 'mobile'" [attr.aria-hidden]="i !== index()">
+            <div class="md__shot">
+              <img [src]="s.src" [alt]="s.caption + ' de ' + work().name" [attr.loading]="i === 0 ? null : 'lazy'" decoding="async" />
+            </div>
+          </figure>
+        }
+      </div>
+    </div>
+
+    <button class="md__arrow md__arrow--prev" type="button" aria-label="Imagen anterior" (click)="go(-1)">
+      <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M22 2 3 24l19 22M3 24h6" /></svg>
+    </button>
+    <button class="md__arrow md__arrow--next" type="button" aria-label="Imagen siguiente" (click)="go(1)">
+      <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M2 2l19 22L2 46M21 24h-6" /></svg>
+    </button>
+  </div>
+
+  <p class="md__caption mono">{{ work().slides[index()].caption }}</p>
+
+  <div class="md__dots" role="tablist" aria-label="Imágenes del proyecto">
+    @for (s of work().slides; track $index; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="i === index()"
+        [attr.aria-selected]="i === index()"
+        [attr.aria-label]="'Imagen ' + (i + 1) + ': ' + s.caption"
+        (click)="goTo(i)"
+      ></button>
+    }
+  </div>
+
+  <div class="md__info">
+    <p class="md__meta mono">{{ work().kind }} · {{ work().sector }}</p>
+    <p class="md__summary">{{ work().summary }}</p>
+    <ul class="md__tags">
+      @for (t of work().tags; track t) {
+        <li>{{ t }}</li>
+      }
+    </ul>
+  </div>
+</div>

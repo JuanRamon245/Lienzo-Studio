@@ -1,0 +1,156 @@
+<section id="contacto" data-nav="contacto" class="section" aria-labelledby="contacto-title">
+  <app-blueprint-decor variant="b" />
+
+  <div class="wrap">
+    <app-section-title appReveal text="Ponte en contacto" headingId="contacto-title" />
+
+    <p class="lead" appReveal>
+      Cuéntanos qué necesitas y te respondemos en menos de 24 horas laborables con una propuesta y un precio
+      cerrado. La primera reunión es gratis y sin compromiso.
+    </p>
+
+    <div class="layout">
+      <form class="ct-form" appReveal [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="panel">
+          <span class="cx cx--tl" aria-hidden="true"></span>
+          <span class="cx cx--tr" aria-hidden="true"></span>
+          <span class="cx cx--bl" aria-hidden="true"></span>
+          <span class="cx cx--br" aria-hidden="true"></span>
+          <span class="cx-mid" aria-hidden="true"></span>
+
+          @if (status() === 'sent') {
+            <div class="done" role="status">
+              <span class="done__icon"><app-icon name="check" [stroke]="1.8" /></span>
+              <h3>¡Gracias, {{ sentName() }}!</h3>
+              <p>
+                Hemos recibido tu mensaje. Te escribiremos en menos de 24 horas laborables para concretar una llamada.
+              </p>
+              <button class="done__again" type="button" (click)="reset()">Enviar otro mensaje</button>
+            </div>
+          } @else {
+            <p class="panel__title">
+              <span class="mono">Solicitud de presupuesto</span>
+            </p>
+
+            <div class="row">
+              <div class="field" [class.has-error]="invalid('name')">
+                <label for="f-name">Nombre <abbr title="obligatorio">*</abbr></label>
+                <input id="f-name" type="text" formControlName="name" autocomplete="name" placeholder="Tu nombre" />
+                @if (invalid('name')) {
+                  <small>Dinos cómo te llamas.</small>
+                }
+              </div>
+
+              <div class="field">
+                <label for="f-company">Empresa o negocio</label>
+                <input id="f-company" type="text" formControlName="company" autocomplete="organization" placeholder="Opcional" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field" [class.has-error]="invalid('email')">
+                <label for="f-email">Email <abbr title="obligatorio">*</abbr></label>
+                <input id="f-email" type="email" formControlName="email" autocomplete="email" placeholder="tu@email.com" />
+                @if (invalid('email')) {
+                  <small>Escribe un email válido para poder responderte.</small>
+                }
+              </div>
+
+              <div class="field" [class.has-error]="invalid('phone')">
+                <label for="f-phone">Teléfono</label>
+                <input id="f-phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="Opcional" />
+                @if (invalid('phone')) {
+                  <small>Revisa el número de teléfono.</small>
+                }
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>¿Qué necesitas?</legend>
+              <div class="chips">
+                @for (t of projectTypes; track t) {
+                  <label class="chip">
+                    <input type="radio" formControlName="type" [value]="t" />
+                    <span>{{ t }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="f-budget">Presupuesto orientativo</label>
+              <div class="select">
+                <select id="f-budget" formControlName="budget">
+                  <option value="">Selecciona una opción</option>
+                  @for (b of budgets; track b) {
+                    <option [value]="b">{{ b }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="field" [class.has-error]="invalid('message')">
+              <label for="f-message">Cuéntanos tu proyecto <abbr title="obligatorio">*</abbr></label>
+              <textarea
+                id="f-message"
+                rows="4"
+                formControlName="message"
+                placeholder="A qué se dedica tu negocio, qué te gustaría tener en la web, si ya tienes dominio…"
+              ></textarea>
+              @if (invalid('message')) {
+                <small>Escribe al menos un par de frases.</small>
+              }
+            </div>
+
+            <label class="check" [class.has-error]="invalid('privacy')">
+              <input type="checkbox" formControlName="privacy" />
+              <span class="check__box" aria-hidden="true"><app-icon name="check" [stroke]="2" /></span>
+              <span>He leído y acepto la política de privacidad. Solo usaremos tus datos para responderte.</span>
+            </label>
+          }
+        </div>
+
+        @if (status() !== 'sent') {
+          <div class="actions">
+            <button class="btn-cut-wrap" type="submit" [disabled]="status() === 'sending'">
+              <span class="btn-cut">
+                @if (status() === 'sending') {
+                  <span class="spinner" aria-hidden="true"></span> Enviando
+                } @else {
+                  Enviar
+                }
+              </span>
+            </button>
+          </div>
+        }
+      </form>
+
+      <aside class="call" appReveal [revealDelay]="120" aria-labelledby="call-title">
+        <span class="cx cx--tl" aria-hidden="true"></span>
+        <span class="cx cx--tr" aria-hidden="true"></span>
+        <span class="cx cx--bl" aria-hidden="true"></span>
+        <span class="cx cx--br" aria-hidden="true"></span>
+
+        <h3 id="call-title">También puedes llamarnos...</h3>
+
+        <a class="call__phone" [href]="info.phoneHref">
+          <app-icon name="phone" />
+          {{ info.phone }}
+        </a>
+
+        <ul class="call__list">
+          <li>
+            <a [href]="info.whatsappHref" target="_blank" rel="noopener">
+              <app-icon name="whatsapp" /> Escríbenos por WhatsApp
+            </a>
+          </li>
+          <li>
+            <a [href]="'mailto:' + info.email"><app-icon name="mail" /> {{ info.email }}</a>
+          </li>
+          <li><app-icon name="clock" /> {{ info.hours }}</li>
+          <li><app-icon name="pin" /> {{ info.city }}</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

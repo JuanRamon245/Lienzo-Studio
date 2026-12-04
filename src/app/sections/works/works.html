@@ -1,0 +1,37 @@
+<section id="trabajos" data-nav="trabajos" class="section" aria-labelledby="trabajos-title">
+  <app-blueprint-decor variant="b" />
+
+  <div class="wrap">
+    <app-section-title appReveal text="Nuestros trabajos" headingId="trabajos-title" />
+
+    <p class="lead" appReveal>Proyectos que hemos diseñado y desarrollado de principio a fin. Toca cualquiera para ver más pantallas y cómo lo resolvimos.</p>
+
+    <ul id="lista-trabajos" class="grid">
+      @for (w of visible(); track w.name; let i = $index) {
+        <li class="wk" appReveal [revealDelay]="(i % 4) * 70">
+          <span class="wk__num mono" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="wk__bracket" aria-hidden="true"></span>
+          <span class="wk__ring" aria-hidden="true"></span>
+
+          <button class="wk__card" type="button" (click)="open(w)" [attr.aria-label]="'Ver proyecto ' + w.name">
+            <span class="wk__name">{{ w.name }}</span>
+            <span class="wk__img">
+              <img [src]="w.cover" [alt]="'Captura de ' + w.name" width="1440" height="900" loading="lazy" decoding="async" />
+            </span>
+            <span class="wk__foot">
+              <span class="wk__more">Ver más</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    @if (hasMore()) {
+      <app-load-more controls="lista-trabajos" (pressed)="loadMore()" />
+    }
+  </div>
+</section>
+
+@if (selected(); as work) {
+  <app-work-modal [work]="work" (closed)="close()" />
+}

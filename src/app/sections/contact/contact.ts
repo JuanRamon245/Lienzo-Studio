@@ -1,0 +1,75 @@
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { SiteContent } from '../../core/site-content';
+import { BlueprintDecor } from '../../shared/blueprint-decor/blueprint-decor';
+import { Icon } from '../../shared/icon/icon';
+import { Reveal } from '../../shared/reveal';
+import { SectionTitle } from '../../shared/section-title/section-title';
+
+type Status = 'idle' | 'sending' | 'sent';
+
+@Component({
+  selector: 'app-contact',
+  imports: [ReactiveFormsModule, SectionTitle, Icon, Reveal, BlueprintDecor],
+  templateUrl: './contact.html',
+  styleUrl: './contact.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Contact {
+  protected readonly info = inject(SiteContent).contact;
+  private readonly fb = inject(FormBuilder);
+
+  protected readonly projectTypes = [
+    'Web corporativa',
+    'Tienda online',
+    'Landing page',
+    'Rediseño',
+    'Mantenimiento',
+    'Otro',
+  ];
+
+  protected readonly budgets = [
+    'Menos de 500 €',
+    'Entre 500 y 1.000 €',
+    'Entre 1.000 y 2.000 €',
+    'Más de 2.000 €',
+    'Aún no lo sé',
+  ];
+
+  protected readonly form = this.fb.nonNullable.group({
+    name: ['', [Validators.required, Validators.minLength(2)]],
+    company: [''],
+    email: ['', [Validators.required, Validators.email]],
+    phone: ['', [Validators.pattern(/^[+\d\s()-]{9,}$/)]],
+    type: ['Web corporativa', Validators.required],
+    budget: [''],
+    message: ['', [Validators.required, Validators.minLength(10)]],
+    privacy: [false, Validators.requiredTrue],
+  });
+
+  protected readonly status = signal<Status>('idle');
+  protected readonly sentName = signal('');
+
+  protected invalid(control: keyof typeof this.form.controls): boolean {
+    const c = this.form.controls[control];
+    return c.invalid && (c.touched || c.dirty);
+  }
+
+  protected submit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      const firstInvalid = document.querySelector<HTMLElement>('.ct-form .ng-invalid:not(form)');
+      firstInvalid?.focus();
+      return;
+    }
+    this.status.set('sending');
+    this.sentName.set(this.form.controls.name.value.split(' ')[0]);
+    // Demostración: aquí se conectaría el envío real (API, Formspree, EmailJS…).
+    setTimeout(() => this.status.set('sent'), 1100);
+  }
+
+  protected reset(): void {
+    this.form.reset();
+    this.status.set('idle');
+  }
+}

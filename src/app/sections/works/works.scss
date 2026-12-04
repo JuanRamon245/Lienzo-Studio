@@ -1,0 +1,178 @@
+.lead {
+  max-width: 40rem;
+  margin: -12px 0 28px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #3d3d3d;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px 16px;
+  margin: 0;
+  padding: 0 4px;
+}
+
+.wk {
+  position: relative;
+  padding: 16px 0 10px;
+}
+
+.wk__num {
+  position: absolute;
+  top: 0;
+  left: 38px;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--mute);
+}
+
+.wk__bracket {
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  bottom: 2px;
+  width: 40px;
+  border-left: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-soft);
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    bottom: -1px;
+    width: 30px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+}
+
+.wk__ring {
+  position: absolute;
+  top: 9px;
+  right: -8px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -6px;
+    width: 30px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    height: 40px;
+    border-left: 1px solid var(--line-soft);
+  }
+}
+
+.wk__card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 5px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+  transition: transform 0.35s var(--ease);
+
+  &:hover {
+    transform: translateY(-3px);
+
+    .wk__more {
+      background: #fff;
+    }
+  }
+}
+
+.wk__name {
+  display: -webkit-box;
+  padding: 4px 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(1.1rem, 5vw, 1.3rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.wk__img {
+  display: block;
+  margin-top: 8px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ink-2);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s var(--ease);
+  }
+}
+
+.wk__card:hover .wk__img img {
+  transform: scale(1.04);
+}
+
+.wk__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.wk__more {
+  position: relative;
+  flex: none;
+  padding: 4px 16px 4px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.78rem;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
+  transition: background 0.2s;
+
+}
+
+/* barra lateral pegada al botón, como en los botones biselados */
+.wk__foot::after {
+  content: '';
+  width: 4px;
+  align-self: stretch;
+  background: var(--paper);
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 26px;
+  }
+}
+
+@media (min-width: 960px) {
+  .lead {
+    margin-left: 8%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    gap: 40px 34px;
+  }
+}

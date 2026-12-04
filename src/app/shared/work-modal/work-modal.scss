@@ -1,0 +1,401 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--header-h) + 14px) 18px 18px;
+}
+
+.ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(70, 70, 70, 0.62);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.25s var(--ease) both;
+
+  &.is-closing {
+    animation: fade-out 0.22s var(--ease) both;
+  }
+}
+
+.md {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 22px 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  animation: pop-in 0.35s var(--ease) both;
+  outline: none;
+
+  &.is-closing {
+    animation: pop-out 0.22s var(--ease) both;
+  }
+}
+
+.md__close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+
+  span::before,
+  span::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    top: 50%;
+    border-top: 1.5px solid var(--ink);
+    transform: rotate(45deg);
+  }
+
+  span::after {
+    transform: rotate(-45deg);
+  }
+
+  &:hover span::before,
+  &:hover span::after {
+    border-color: #000;
+  }
+}
+
+/* ---------- Título con guías ---------- */
+
+.md__head {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  margin: 26px 42px 26px 4px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: -14px;
+    right: -60px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  h2 {
+    position: relative;
+    flex: none;
+    max-width: calc(100% - 44px);
+    padding: 6px 10px 4px;
+    font-size: clamp(1.4rem, 6.4vw, 2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-transform: uppercase;
+    border-left: 1px solid var(--line-soft);
+    border-right: 1px solid var(--line-soft);
+  }
+}
+
+.md__hatch {
+  flex: 1;
+  min-width: 40px;
+  background: repeating-linear-gradient(105deg, var(--line) 0 1px, transparent 1px 8px);
+}
+
+.md__ring {
+  position: absolute;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+
+  &--a {
+    left: -6px;
+    top: -6px;
+  }
+
+  &--b {
+    left: -6px;
+    bottom: -6px;
+  }
+
+  &--c {
+    right: -7px;
+    top: -6px;
+  }
+}
+
+/* ---------- Visor ---------- */
+
+.md__stage {
+  position: relative;
+  margin: 0 10px;
+}
+
+.md__viewport {
+  overflow: hidden;
+  background: var(--ink);
+  aspect-ratio: 4 / 5;
+  touch-action: pan-y;
+}
+
+.md__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s var(--ease);
+}
+
+.md__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.md__shot {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+}
+
+.md__slide.is-mobile .md__shot {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  aspect-ratio: 780 / 1688;
+  border: 1px solid rgba(242, 242, 242, 0.25);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.md__corner {
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: var(--line-soft);
+  }
+
+  &::before {
+    left: -18px;
+    right: -18px;
+    top: 50%;
+    height: 1px;
+  }
+
+  &::after {
+    top: -18px;
+    bottom: -18px;
+    left: 50%;
+    width: 1px;
+  }
+
+  &--tl {
+    left: -7px;
+    top: -7px;
+  }
+
+  &--tr {
+    right: -7px;
+    top: -7px;
+  }
+
+  &--bl {
+    left: -7px;
+    bottom: -7px;
+  }
+
+  &--br {
+    right: -7px;
+    bottom: -7px;
+  }
+}
+
+.md__arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 34px;
+  height: 64px;
+  margin-top: -32px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  &--prev {
+    left: -31px;
+  }
+
+  &--next {
+    right: -31px;
+  }
+
+  &:hover {
+    color: #000;
+  }
+}
+
+.md__caption {
+  margin: 14px 10px 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+/* ---------- Paginación (paralelogramos entre líneas) ---------- */
+
+.md__dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  button {
+    width: 58px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    background: #d7d7d7;
+    clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+    transition: background 0.3s var(--ease);
+
+    &.is-active {
+      background: var(--ink);
+    }
+  }
+}
+
+.md__info {
+  margin-top: 18px;
+}
+
+.md__meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.md__summary {
+  margin-top: 8px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.md__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+
+  li {
+    padding: 4px 9px;
+    border: 1px solid var(--ink);
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .md {
+    width: min(100%, 760px);
+    padding: 22px 56px 30px;
+  }
+
+  .md__viewport {
+    aspect-ratio: 16 / 11;
+  }
+
+  .md__slide {
+    padding: 28px 40px;
+  }
+
+  .md__slide.is-mobile .md__shot {
+    height: 94%;
+  }
+
+  .md__arrow--prev {
+    left: -52px;
+  }
+
+  .md__arrow--next {
+    right: -52px;
+  }
+}
+
+/* las capturas reales lucen más con un visor amplio */
+@media (min-width: 1100px) {
+  .md {
+    width: min(100%, 980px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}

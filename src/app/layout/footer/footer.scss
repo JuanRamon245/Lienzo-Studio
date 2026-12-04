@@ -1,0 +1,250 @@
+.ft {
+  position: relative;
+  padding: 44px 0 calc(22px + env(safe-area-inset-bottom));
+  background: var(--ink);
+  color: rgba(242, 242, 242, 0.78);
+  overflow: hidden;
+}
+
+/* cota decorativa que cruza el pie */
+.ft__dim {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 18px;
+  height: 0;
+  border-top: 1px solid rgba(242, 242, 242, 0.18);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -7px;
+    height: 14px;
+    border-left: 1px solid rgba(242, 242, 242, 0.3);
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+
+  span::before,
+  span::after {
+    content: '';
+    position: absolute;
+    top: -3.5px;
+    border-top: 3.5px solid transparent;
+    border-bottom: 3.5px solid transparent;
+  }
+
+  span::before {
+    left: 0;
+    border-right: 10px solid rgba(242, 242, 242, 0.3);
+    transform: scaleX(-1);
+  }
+
+  span::after {
+    right: 0;
+    border-left: 10px solid rgba(242, 242, 242, 0.3);
+  }
+}
+
+.ft__wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.ft__block {
+  display: grid;
+  border: 1px solid rgba(242, 242, 242, 0.3);
+}
+
+.ft__cell {
+  padding: 20px 18px;
+  border-bottom: 1px solid rgba(242, 242, 242, 0.3);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  p {
+    margin-top: 12px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+}
+
+.ft__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper);
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+
+.ft__logo {
+  width: 36px;
+  height: 36px;
+  color: #dcdcdc;
+}
+
+.ft__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--paper);
+  color: var(--paper);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  app-icon {
+    font-size: 16px;
+    transition: transform 0.3s var(--ease);
+  }
+
+  &:hover app-icon {
+    transform: translateX(4px);
+  }
+}
+
+.ft__label {
+  margin-bottom: 12px;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 242, 242, 0.5);
+}
+
+.ft__links {
+  display: grid;
+  gap: 8px;
+  font-size: 0.94rem;
+
+  a {
+    color: rgba(242, 242, 242, 0.86);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--paper);
+      text-decoration: underline;
+    }
+  }
+}
+
+.ft__social {
+  display: flex;
+  gap: 10px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(242, 242, 242, 0.45);
+    color: var(--paper);
+    font-size: 20px;
+    transition:
+      background 0.2s,
+      color 0.2s;
+
+    &:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+  }
+}
+
+.ft__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 22px;
+  font-size: 0.8rem;
+  color: rgba(242, 242, 242, 0.55);
+
+  ul {
+    display: flex;
+    gap: 16px;
+  }
+
+  a {
+    color: rgba(242, 242, 242, 0.7);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--paper);
+    }
+  }
+}
+
+.ft__top {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 1px solid rgba(242, 242, 242, 0.45);
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1.5;
+  }
+
+  &:hover {
+    background: rgba(242, 242, 242, 0.1);
+  }
+}
+
+@media (min-width: 720px) {
+  .ft__block {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ft__cell {
+    border-right: 1px solid rgba(242, 242, 242, 0.3);
+
+    &:nth-child(2n) {
+      border-right: 0;
+    }
+
+    &:nth-child(n + 3) {
+      border-bottom: 0;
+    }
+  }
+}
+
+@media (min-width: 1100px) {
+  .ft__block {
+    grid-template-columns: 1.6fr 1fr 1.3fr 0.8fr;
+  }
+
+  .ft__cell {
+    padding: 26px 24px;
+    border-bottom: 0;
+    border-right: 1px solid rgba(242, 242, 242, 0.3);
+
+    &:nth-child(2n) {
+      border-right: 1px solid rgba(242, 242, 242, 0.3);
+    }
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+}

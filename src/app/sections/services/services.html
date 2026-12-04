@@ -1,0 +1,94 @@
+<section id="servicios" data-nav="servicios" class="section" aria-labelledby="servicios-title">
+  <app-blueprint-decor variant="b" />
+
+  <div class="wrap">
+    <div class="head">
+      <app-section-title appReveal text="Servicios que ofrecemos" headingId="servicios-title" />
+
+      <div class="tabs" appReveal [revealDelay]="100">
+        <span class="tabs__arcs" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="tabs__box" role="tablist" aria-label="Ver servicios o paquetes" (keydown)="onTabKey($event)">
+          <button
+            id="tab-servicios"
+            role="tab"
+            type="button"
+            [attr.aria-selected]="tab() === 'servicios'"
+            [attr.tabindex]="tab() === 'servicios' ? 0 : -1"
+            aria-controls="panel-ofertas"
+            [class.is-active]="tab() === 'servicios'"
+            (click)="select('servicios')"
+          >
+            Servicios
+          </button>
+          <button
+            id="tab-paquetes"
+            role="tab"
+            type="button"
+            [attr.aria-selected]="tab() === 'paquetes'"
+            [attr.tabindex]="tab() === 'paquetes' ? 0 : -1"
+            aria-controls="panel-ofertas"
+            [class.is-active]="tab() === 'paquetes'"
+            (click)="select('paquetes')"
+          >
+            Paquetes
+          </button>
+          <span class="tabs__corner" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="intro" appReveal>
+      @if (tab() === 'servicios') {
+        Contrata solo lo que necesitas. Cada servicio se presupuesta cerrado tras una primera reunión gratuita.
+      } @else {
+        Todo lo necesario para estrenar web en un solo precio: diseño, desarrollo, dominio y puesta en marcha.
+      }
+    </p>
+
+    <div id="panel-ofertas" class="grid" role="tabpanel" [attr.aria-labelledby]="'tab-' + tab()">
+      @for (item of items(); track tab() + item.title; let i = $index) {
+        <article class="sv" [class.is-featured]="item.featured" [style.--i]="i">
+          <div class="sv__frame">
+            <div class="sv__inner">
+              <header class="sv__head">
+                <app-icon [name]="item.icon" />
+                <h3>{{ item.title }}</h3>
+                @if (item.featured) {
+                  <span class="sv__badge">Recomendado</span>
+                }
+              </header>
+
+              <div class="sv__body">
+                <p>{{ item.text }}</p>
+                <ul>
+                  @for (f of item.features; track f) {
+                    <li><app-icon name="check" /> {{ f }}</li>
+                  }
+                </ul>
+              </div>
+
+              <div class="sv__price">
+                <strong>{{ item.price }}</strong>
+                <span>{{ item.priceNote }}</span>
+              </div>
+
+              <div class="sv__bar" aria-hidden="true">
+                <span class="sv__ticks">
+                  @for (h of ticks; track $index) {
+                    <i [style.height.px]="h"></i>
+                  }
+                </span>
+                <span class="sv__track"><span class="sv__fill" [style.width.%]="item.level"></span></span>
+              </div>
+            </div>
+          </div>
+          <span class="sv__side" aria-hidden="true"></span>
+        </article>
+      }
+    </div>
+
+    <p class="note" appReveal>Precios orientativos sin IVA. Te damos siempre un presupuesto cerrado antes de empezar.</p>
+
+    <app-load-more label="Cómo trabajamos" href="#metodologia" />
+  </div>
+</section>
