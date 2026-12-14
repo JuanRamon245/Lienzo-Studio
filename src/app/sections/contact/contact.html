@@ -23,18 +23,17 @@
               <span class="done__icon"><app-icon name="check" [stroke]="1.8" /></span>
               <h3>¡Gracias, {{ sentName() }}!</h3>
               <p>
-                Esta web es una demostración de portfolio, así que el formulario no ha enviado ni guardado nada. Si
-                quieres hablar conmigo, escríbeme a
-                <a [href]="'mailto:' + info.email">{{ info.email }}</a>
-                o llámame al <a [href]="info.phoneHref">{{ info.phone }}</a>.
+                Se ha abierto tu correo con el mensaje ya preparado: solo te falta pulsar enviar. Si no se ha abierto,
+                escríbeme a <a [href]="'mailto:' + info.email">{{ info.email }}</a> o llámame al
+                <a [href]="info.phoneHref">{{ info.phone }}</a>.
               </p>
-              <button class="done__again" type="button" (click)="reset()">Enviar otro mensaje</button>
+              <button class="done__again" type="button" (click)="back()">Volver al formulario</button>
             </div>
           } @else {
             <p class="panel__title">
               <span class="mono">Solicitud de presupuesto</span>
             </p>
-            <p class="panel__demo">Formulario de demostración: no envía ni guarda ningún dato.</p>
+            <p class="panel__demo">Al pulsar Enviar se abrirá tu correo con el mensaje ya escrito, listo para enviar.</p>
 
             <div class="row">
               <div class="field" [class.has-error]="invalid('name')">

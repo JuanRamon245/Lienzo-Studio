@@ -420,6 +420,8 @@
     font-size: 0.94rem;
     color: rgba(242, 242, 242, 0.86);
     text-decoration: none;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   a:hover {

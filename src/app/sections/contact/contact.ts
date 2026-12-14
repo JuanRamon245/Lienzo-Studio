@@ -64,17 +64,31 @@ export class Contact {
       firstInvalid?.focus();
       return;
     }
-    this.status.set('sending');
-    this.sentName.set(this.form.controls.name.value.split(' ')[0]);
-    // Web de demostración: no se envía nada y se borran los datos escritos.
-    setTimeout(() => {
-      this.form.reset();
-      this.status.set('sent');
-    }, 900);
+    const v = this.form.getRawValue();
+    this.sentName.set(v.name.trim().split(' ')[0]);
+
+    // Sin servidor: se abre la app de correo del visitante con el mensaje ya escrito.
+    // La web no envía ni guarda nada; es el visitante quien lo envía desde su correo.
+    const subject = `Solicitud de presupuesto · ${v.type} · ${v.name.trim()}`;
+    const lines = [
+      `Hola, soy ${v.name.trim()}${v.company ? ' (' + v.company.trim() + ')' : ''}.`,
+      '',
+      v.message.trim(),
+      '',
+      `Tipo de proyecto: ${v.type}`,
+      v.budget ? `Presupuesto aproximado: ${v.budget}` : null,
+      v.phone ? `Teléfono: ${v.phone.trim()}` : null,
+      `Correo: ${v.email.trim()}`,
+    ].filter((line) => line !== null);
+    const body = lines.join('\r\n');
+
+    window.location.href =
+      `mailto:${this.info.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    this.status.set('sent');
   }
 
-  protected reset(): void {
-    this.form.reset();
+  /** Vuelve al formulario conservando lo escrito, por si el correo no se abrió. */
+  protected back(): void {
     this.status.set('idle');
   }
 }
