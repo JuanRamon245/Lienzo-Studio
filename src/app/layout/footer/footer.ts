@@ -16,11 +16,7 @@ export class Footer {
   protected readonly year = new Date().getFullYear();
 
   protected readonly socials = [
-    {
-      icon: 'linkedin',
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/juan-ram%C3%B3n-de-le%C3%B3n-mart%C3%ADn-918388343/',
-    },
-    { icon: 'github', label: 'GitHub', href: 'https://github.com/JuanRamon245' },
+    { icon: 'linkedin', label: 'LinkedIn', href: this.content.contact.linkedin },
+    { icon: 'github', label: 'GitHub', href: this.content.contact.github },
   ];
 }

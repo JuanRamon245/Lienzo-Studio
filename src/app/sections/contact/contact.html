@@ -23,7 +23,10 @@
               <span class="done__icon"><app-icon name="check" [stroke]="1.8" /></span>
               <h3>¡Gracias, {{ sentName() }}!</h3>
               <p>
-                Hemos recibido tu mensaje. Te escribiremos en menos de 24 horas laborables para concretar una llamada.
+                Esta web es una demostración de portfolio, así que el formulario no ha enviado ni guardado nada. Si
+                quieres hablar conmigo, escríbeme a
+                <a [href]="'mailto:' + info.email">{{ info.email }}</a>
+                o llámame al <a [href]="info.phoneHref">{{ info.phone }}</a>.
               </p>
               <button class="done__again" type="button" (click)="reset()">Enviar otro mensaje</button>
             </div>
@@ -31,6 +34,7 @@
             <p class="panel__title">
               <span class="mono">Solicitud de presupuesto</span>
             </p>
+            <p class="panel__demo">Formulario de demostración: no envía ni guarda ningún dato.</p>
 
             <div class="row">
               <div class="field" [class.has-error]="invalid('name')">

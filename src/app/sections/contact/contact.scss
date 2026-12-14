@@ -107,6 +107,15 @@
   }
 }
 
+.panel__demo {
+  margin: -8px 0 18px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--paper);
+  background: rgba(242, 242, 242, 0.08);
+  font-size: 0.8rem;
+  color: rgba(242, 242, 242, 0.8);
+}
+
 .row {
   display: grid;
   gap: 0 18px;
@@ -328,6 +337,11 @@
     margin: 10px auto 0;
     color: rgba(242, 242, 242, 0.8);
     line-height: 1.6;
+  }
+
+  a {
+    color: var(--paper);
+    overflow-wrap: anywhere;
   }
 }
 

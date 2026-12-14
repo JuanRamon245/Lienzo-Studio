@@ -66,8 +66,11 @@ export class Contact {
     }
     this.status.set('sending');
     this.sentName.set(this.form.controls.name.value.split(' ')[0]);
-    // Demostración: aquí se conectaría el envío real (API, Formspree, EmailJS…).
-    setTimeout(() => this.status.set('sent'), 1100);
+    // Web de demostración: no se envía nada y se borran los datos escritos.
+    setTimeout(() => {
+      this.form.reset();
+      this.status.set('sent');
+    }, 900);
   }
 
   protected reset(): void {

@@ -69,6 +69,8 @@ export class SiteContent {
     phone: '+34 611 44 68 09',
     phoneHref: 'tel:+34611446809',
     email: 'juanramondeleonmartin@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/juan-ram%C3%B3n-de-le%C3%B3n-mart%C3%ADn-918388343/',
+    github: 'https://github.com/JuanRamon245',
     city: 'Valladolid · Murcia · En remoto para toda España',
     hours: 'Lunes a viernes · 9:00 – 19:00',
   };

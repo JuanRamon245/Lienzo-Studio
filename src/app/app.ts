@@ -9,11 +9,12 @@ import { Services } from './sections/services/services';
 import { Testimonials } from './sections/testimonials/testimonials';
 import { WhyWeb } from './sections/why-web/why-web';
 import { Works } from './sections/works/works';
+import { DemoNotice } from './shared/demo-notice/demo-notice';
 import { LegalModal } from './shared/legal-modal/legal-modal';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Hero, WhyWeb, Services, Methodology, Works, Testimonials, Contact, Footer, LegalModal],
+  imports: [Header, Hero, WhyWeb, Services, Methodology, Works, Testimonials, Contact, Footer, LegalModal, DemoNotice],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,26 @@
+@if (visible()) {
+  <aside class="dn" [class.is-leaving]="leaving()" role="region" aria-labelledby="dn-title">
+    <span class="dn__ring" aria-hidden="true"></span>
+
+    <div class="dn__body">
+      <p id="dn-title" class="dn__title mono">Web de demostración</p>
+      <p class="dn__text">
+        Lienzo Studio es mi portfolio de diseño y desarrollo web: los servicios y precios son ilustrativos y el
+        formulario no envía mensajes. Si quieres hablar conmigo, escríbeme directamente:
+      </p>
+      <ul class="dn__links">
+        <li>
+          <a [href]="'mailto:' + contact.email"><app-icon name="mail" /> Correo</a>
+        </li>
+        <li>
+          <a [href]="contact.phoneHref"><app-icon name="phone" /> {{ contact.phone }}</a>
+        </li>
+        <li>
+          <a [href]="contact.linkedin" target="_blank" rel="noopener"><app-icon name="linkedin" /> LinkedIn</a>
+        </li>
+      </ul>
+    </div>
+
+    <button class="dn__ok" type="button" (click)="dismiss()">Entendido</button>
+  </aside>
+}
