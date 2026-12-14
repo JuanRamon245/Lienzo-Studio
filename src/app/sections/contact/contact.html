@@ -105,7 +105,12 @@
             <label class="check" [class.has-error]="invalid('privacy')">
               <input type="checkbox" formControlName="privacy" />
               <span class="check__box" aria-hidden="true"><app-icon name="check" [stroke]="2" /></span>
-              <span>He leído y acepto la política de privacidad. Solo usaremos tus datos para responderte.</span>
+              <span
+                >He leído y acepto la
+                <button class="check__link" type="button" (click)="$event.preventDefault(); legal.open('privacidad')">
+                  política de privacidad</button
+                >. Solo usaremos tus datos para responderte.</span
+              >
             </label>
           }
         </div>
@@ -139,11 +144,6 @@
         </a>
 
         <ul class="call__list">
-          <li>
-            <a [href]="info.whatsappHref" target="_blank" rel="noopener">
-              <app-icon name="whatsapp" /> Escríbenos por WhatsApp
-            </a>
-          </li>
           <li>
             <a [href]="'mailto:' + info.email"><app-icon name="mail" /> {{ info.email }}</a>
           </li>

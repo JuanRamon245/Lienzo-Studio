@@ -259,7 +259,18 @@
     opacity: 0;
   }
 
-  &.has-error .check__box {
+  &.has-error .check__link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.check__box {
     border-color: #ff9a8a;
   }
 }

@@ -65,10 +65,10 @@ export class SiteContent {
   readonly brand = 'Lienzo Studio';
 
   readonly contact = {
-    phone: '+34 600 123 456',
-    phoneHref: 'tel:+34600123456',
-    whatsappHref: 'https://wa.me/34600123456',
-    email: 'hola@lienzostudio.es',
+    owner: 'Juan Ramón de León Martín',
+    phone: '+34 611 44 68 09',
+    phoneHref: 'tel:+34611446809',
+    email: 'juanramondeleonmartin@gmail.com',
     city: 'Valladolid · Murcia · En remoto para toda España',
     hours: 'Lunes a viernes · 9:00 – 19:00',
   };

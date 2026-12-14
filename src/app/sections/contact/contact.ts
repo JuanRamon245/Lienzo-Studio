@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Legal } from '../../core/legal';
 import { SiteContent } from '../../core/site-content';
 import { BlueprintDecor } from '../../shared/blueprint-decor/blueprint-decor';
 import { Icon } from '../../shared/icon/icon';
@@ -17,6 +18,7 @@ type Status = 'idle' | 'sending' | 'sent';
 })
 export class Contact {
   protected readonly info = inject(SiteContent).contact;
+  protected readonly legal = inject(Legal);
   private readonly fb = inject(FormBuilder);
 
   protected readonly projectTypes = [
