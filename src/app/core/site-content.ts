@@ -330,23 +330,5 @@ export class SiteContent {
         'Desarrolló una solución plenamente funcional que fue presentada al equipo técnico de CARTIF, obteniendo una valoración muy positiva por la calidad del resultado, el nivel técnico demostrado y la madurez profesional. Destacó por trabajar con autonomía y resolver los retos técnicos con responsabilidad y criterio.',
       source: 'Carta de recomendación · Boecillo (Valladolid), junio de 2026',
     },
-    {
-      company: 'JDs Puertas y Ventanas',
-      icon: 'window',
-      author: 'Dirección',
-      role: 'Carpintería de aluminio y PVC',
-      quote:
-        'Antes todo nos llegaba por teléfono y perdíamos mucho tiempo dando medidas y precios. Ahora el cliente ve los modelos, nos manda las medidas desde la web y le contestamos con el presupuesto hecho. Nos explicaron cada paso y cumplieron los plazos que nos dieron.',
-      source: 'Cliente · Web corporativa',
-    },
-    {
-      company: 'Jhon Quality Delivery',
-      icon: 'truck',
-      author: 'Gerencia',
-      role: 'Mensajería y reparto urbano',
-      quote:
-        'Necesitábamos algo rápido y que funcionara bien en el móvil, porque nuestros clientes piden desde la calle. La calculadora de tarifas nos ha quitado muchas llamadas y las empresas se dan de alta solas. Trato cercano, respuestas rápidas y cero complicaciones.',
-      source: 'Cliente · Landing page',
-    },
   ];
 }
